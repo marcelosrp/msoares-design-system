@@ -84,26 +84,37 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isIconOnly = !!icon && !children;
     const isDisabled = disabled || loading;
 
+    const sharedClassName = cn(
+      "inline-flex items-center justify-center font-medium rounded-md",
+      "transition-colors duration-150 ease-in-out",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+      "disabled:pointer-events-none disabled:opacity-50",
+      variantStyles[variant],
+      isIconOnly ? iconOnlySizeStyles[size] : sizeStyles[size],
+      className,
+    );
+
+    // asChild: merge props onto the single child element — no extra wrappers
+    if (asChild) {
+      return (
+        <Slot ref={ref} disabled={isDisabled} className={sharedClassName} {...rest}>
+          {children}
+        </Slot>
+      );
+    }
+
     return (
-      <Comp
+      <button
         ref={ref}
         disabled={isDisabled}
-        className={cn(
-          "inline-flex items-center justify-center font-medium rounded-md",
-          "transition-colors duration-150 ease-in-out",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-          "disabled:pointer-events-none disabled:opacity-50",
-          variantStyles[variant],
-          isIconOnly ? iconOnlySizeStyles[size] : sizeStyles[size],
-          className,
-        )}
+        className={sharedClassName}
         {...rest}
       >
         {loading && <Spinner className="animate-spin" />}
         {!loading && !isIconOnly && leftIcon}
         {isIconOnly ? icon : children}
         {!loading && !isIconOnly && rightIcon}
-      </Comp>
+      </button>
     );
   },
 );
