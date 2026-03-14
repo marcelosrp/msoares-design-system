@@ -1,0 +1,12 @@
+.storybook
+.agents
+**/*.test.*
+**/*.stories.*
+vitest.config.*
+eslint.config.*
+.prettierrc
+.gitignore
+coverage
+.github
+.turbo
+*.tsbuildinfo
